@@ -41,11 +41,11 @@
     "@milkdown/kit": "^7.23.0",
     "@monacopilot/core": "^1.2.12",
     "monacopilot": "^1.2.12",
-    "quasar": "^2.35.2"
+    "quasar": "^2.35.4"
   },
   "devDependencies": {
-    "@skaldapp/configs": "^1.7.16",
-    "@skaldapp/shared": "^1.3.27",
+    "@skaldapp/configs": "^1.7.18",
+    "@skaldapp/shared": "^2.0.2",
     "@types/node": "^26.6.6",
     "eslint": "^10.14.0"
   }
