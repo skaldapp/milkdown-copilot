@@ -37,15 +37,15 @@
   },
   "prettier": "@skaldapp/configs/prettierrc",
   "dependencies": {
-    "@milkdown/ctx": "^7.23.1",
-    "@milkdown/kit": "^7.23.1",
+    "@milkdown/ctx": "^7.24.0",
+    "@milkdown/kit": "^7.24.0",
     "@monacopilot/core": "^1.2.12",
     "monacopilot": "^1.2.12",
     "quasar": "^2.36.0"
   },
   "devDependencies": {
-    "@skaldapp/configs": "^1.7.22",
-    "@skaldapp/shared": "^2.0.7",
+    "@skaldapp/configs": "^1.7.23",
+    "@skaldapp/shared": "^2.0.8",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0"
   }
