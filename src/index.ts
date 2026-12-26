@@ -53,32 +53,32 @@ export const apiKeySlice = createSlice("", "apiKey"),
           prompt = `${context}\n${instruction}\n${prefix}`;
         let text = null;
         try {
-          const {
-            choices: [
-              {
-                message: { content },
-              },
-            ],
-          } = await (
-            await fetch(`${baseURL}/${endpoint || "completions"}`, {
-              body: JSON.stringify({
-                max_tokens,
-                model,
-                prompt,
-                stop,
-                stream,
-                ...(endpoint && { suffix }),
-                temperature,
-                top_p,
-              }),
-              headers: {
-                Authorization,
-                "Content-Type": "application/json",
-              },
-              method,
-            })
-          ).json();
-          text = content;
+          const { choices } = await (
+              await fetch(`${baseURL}/${endpoint || "completions"}`, {
+                body: JSON.stringify({
+                  max_tokens,
+                  model,
+                  prompt,
+                  stop,
+                  stream,
+                  ...(endpoint && { suffix }),
+                  temperature,
+                  top_p,
+                }),
+                headers: {
+                  Authorization,
+                  "Content-Type": "application/json",
+                },
+                method,
+              })
+            ).json(),
+            content = choices?.[0]?.message?.content ?? choices?.[0]?.text;
+          text = Array.isArray(content)
+            ? content
+                .filter((chunk) => "text" in chunk)
+                .map((chunk) => (chunk as { text: string }).text)
+                .join("")
+            : content;
         } catch (err) {
           console.log(err);
         }
