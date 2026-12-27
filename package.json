@@ -44,8 +44,8 @@
     "quasar": "^2.37.0"
   },
   "devDependencies": {
-    "@skaldapp/configs": "^1.7.26",
-    "@skaldapp/shared": "^2.0.11",
+    "@skaldapp/configs": "^1.7.27",
+    "@skaldapp/shared": "^2.0.12",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0"
   }
