@@ -37,8 +37,8 @@
   },
   "prettier": "@skaldapp/configs/prettierrc",
   "dependencies": {
-    "@milkdown/ctx": "^7.27.0",
-    "@milkdown/kit": "^7.27.0",
+    "@milkdown/ctx": "^7.28.0",
+    "@milkdown/kit": "^7.28.0",
     "@monacopilot/core": "^1.2.12",
     "monacopilot": "^1.2.12",
     "quasar": "^2.37.0"
