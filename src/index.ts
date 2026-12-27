@@ -19,6 +19,8 @@ import {
 import { CompletionCopilot } from "monacopilot";
 import { debounce } from "quasar";
 
+import { CompletionFormatter } from "@/formatter";
+
 const BR_TAG_REGEX = /^<br \/>|<br \/>$/g,
   column = NaN,
   lineNumber = NaN,
@@ -77,7 +79,7 @@ export const apiKeySlice = createSlice("", "apiKey"),
             ? content
                 .filter((chunk) => "text" in chunk)
                 .map((chunk) => (chunk as { text: string }).text)
-                .join("")
+                .join(" ")
             : content;
         } catch (err) {
           console.log(err);
@@ -163,8 +165,15 @@ export const copilotPlugin = [
           body = { completionMetadata },
           { completion } = await copilot.complete({ body });
 
-        if (completion?.replace(BR_TAG_REGEX, "").trim())
-          dispatch(cloneTr(view.state.tr).setMeta(key, completion));
+        if (completion) {
+          const formattedCompletion = new CompletionFormatter(completion)
+            .removeMarkdownCodeSyntax()
+            .removeExcessiveNewlines()
+            .removeInvalidLineBreaks()
+            .build();
+          if (formattedCompletion.replace(BR_TAG_REGEX, "").trim())
+            dispatch(cloneTr(view.state.tr).setMeta(key, formattedCompletion));
+        }
       }
     }, second);
 
