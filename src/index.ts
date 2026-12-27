@@ -19,7 +19,7 @@ import {
 import { CompletionCopilot } from "monacopilot";
 import { debounce } from "quasar";
 
-import { CompletionFormatter } from "@/formatter";
+import { CompletionFormatter } from "./formatter";
 
 const BR_TAG_REGEX = /^<br \/>|<br \/>$/g,
   column = NaN,
