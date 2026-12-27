@@ -79,7 +79,7 @@ export const apiKeySlice = createSlice("", "apiKey"),
             ? content
                 .filter((chunk) => "text" in chunk)
                 .map((chunk) => (chunk as { text: string }).text)
-                .join(" ")
+                .join("")
             : content;
         } catch (err) {
           console.log(err);
@@ -167,11 +167,21 @@ export const copilotPlugin = [
 
         if (completion) {
           const formattedCompletion = new CompletionFormatter(completion)
-            .removeMarkdownCodeSyntax()
-            .removeExcessiveNewlines()
-            .removeInvalidLineBreaks()
-            .build();
-          if (formattedCompletion.replace(BR_TAG_REGEX, "").trim())
+              .removeMarkdownCodeSyntax()
+              .removeExcessiveNewlines()
+              .removeInvalidLineBreaks()
+              .build(),
+            { content } = ctx.get(parserCtx)(formattedCompletion);
+
+          if (
+            ctx
+              .get(serializerCtx)(
+                topNodeType.createAndFill(undefined, content) ??
+                  topNodeType.create(undefined, content),
+              )
+              .replace(BR_TAG_REGEX, "")
+              .trim()
+          )
             dispatch(cloneTr(view.state.tr).setMeta(key, formattedCompletion));
         }
       }
