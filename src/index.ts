@@ -173,6 +173,19 @@ export const copilotPlugin = [
               .build(),
             { content } = ctx.get(parserCtx)(formattedCompletion);
 
+          console.log(completion);
+          console.log(formattedCompletion);
+          console.log(content);
+          console.log(
+            ctx
+              .get(serializerCtx)(
+                topNodeType.createAndFill(undefined, content) ??
+                  topNodeType.create(undefined, content),
+              )
+              .replace(BR_TAG_REGEX, "")
+              .trim(),
+          );
+
           if (
             ctx
               .get(serializerCtx)(
