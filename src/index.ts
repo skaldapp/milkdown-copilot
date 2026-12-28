@@ -173,28 +173,10 @@ export const copilotPlugin = [
               .build(),
             { content } = ctx.get(parserCtx)(formattedCompletion);
 
-          console.log(completion);
           console.log(formattedCompletion);
-          console.log(content);
-          console.log(
-            ctx
-              .get(serializerCtx)(
-                topNodeType.createAndFill(undefined, content) ??
-                  topNodeType.create(undefined, content),
-              )
-              .replace(BR_TAG_REGEX, "")
-              .trim(),
-          );
+          console.log(content.textBetween(0, content.size).trim());
 
-          if (
-            ctx
-              .get(serializerCtx)(
-                topNodeType.createAndFill(undefined, content) ??
-                  topNodeType.create(undefined, content),
-              )
-              .replace(BR_TAG_REGEX, "")
-              .trim()
-          )
+          if (content.textBetween(0, content.size).trim())
             dispatch(cloneTr(view.state.tr).setMeta(key, formattedCompletion));
         }
       }
